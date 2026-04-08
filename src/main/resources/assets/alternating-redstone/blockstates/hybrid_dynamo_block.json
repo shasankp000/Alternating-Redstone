@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "alternating-redstone:block/hybrid_dynamo_block"
+    }
+  }
+}

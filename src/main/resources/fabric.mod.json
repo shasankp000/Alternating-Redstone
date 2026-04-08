@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "alternating-redstone",
+	"version": "${version}",
+	"name": "Alternating Redstone",
+	"description": "Introduces an AC (Alternating Current) redstone system with realistic electrical components and wave-based signal propagation.",
+	"authors": [
+		"shasankp000"
+	],
+	"contact": {
+		"homepage": "https://github.com/shasankp000/Alternating-Redstone",
+		"sources": "https://github.com/shasankp000/Alternating-Redstone"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/alternating-redstone/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.shasankp000.AlternatingRedstone"
+		],
+		"client": [
+			"net.shasankp000.client.AlternatingRedstoneClient"
+		]
+	},
+	"mixins": [
+		"alternating-redstone.mixins.json",
+		{
+			"config": "alternating-redstone.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

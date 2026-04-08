@@ -1,0 +1,61 @@
+{
+  "format_version": "1.21.11",
+  "credit": "Made with Blockbench",
+  "parent": "minecraft:item/generated",
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [75, 45, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.375, 0.375, 0.375]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [75, 45, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.375, 0.375, 0.375]
+    },
+    "firstperson_righthand": {
+      "rotation": [0, 45, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.4, 0.4, 0.4]
+    },
+    "firstperson_lefthand": {
+      "rotation": [0, 225, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.4, 0.4, 0.4]
+    },
+    "gui": {
+      "rotation": [30, 225, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.625, 0.625, 0.625]
+    },
+    "ground": {
+      "translation": [0, 2, 0],
+      "scale": [0.25, 0.25, 0.25]
+    },
+    "fixed": {
+      "rotation": [0, 180, 0],
+      "scale": [0.5, 0.5, 0.5]
+    }
+  },
+  "textures": {
+    "layer0": "alternating-redstone:item/signal_probe_body_texture",
+    "0": "alternating-redstone:item/signal_probe_body_texture",
+    "1": "alternating-redstone:item/signal_probe_end_face_textures",
+    "particle": "alternating-redstone:item/signal_probe_body_texture"
+  },
+  "elements": [
+    {
+      "from": [7, 0, 4],
+      "to": [8, 1, 13],
+      "rotation": { "angle": 0, "axis": "y", "origin": [8, 0, 8] },
+      "faces": {
+        "north": { "uv": [1, 1.5, 2, 2.5], "texture": "#1" },
+        "east": { "uv": [0, 1.5, 9, 2.5], "texture": "#0" },
+        "south": { "uv": [0, 1.5, 1, 2.5], "texture": "#1" },
+        "west": { "uv": [0, 1.5, 9, 2.5], "texture": "#0" },
+        "up": { "uv": [0, 0, 1, 9], "texture": "#0" },
+        "down": { "uv": [0, 0, 1, 9], "texture": "#0" }
+      }
+    }
+  ]
+}

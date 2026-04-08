@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "alternating-redstone:block/rectifier_side_face_texture",
+    "particle": "alternating-redstone:block/rectifier_side_face_texture"
+  }
+}

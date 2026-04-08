@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "2": "alternating-redstone:block/oscillator_top_face_texture_slow",
+    "3": "alternating-redstone:block/oscillator_block_side_face_texture_slow",
+    "4": "alternating-redstone:block/oscillator_bottom_face_texture",
+    "particle": "alternating-redstone:block/oscillator_bottom_face_texture"
+  },
+  "elements": [
+    {
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": { "uv": [0, 0, 16, 16], "texture": "#3" },
+        "east": { "uv": [0, 0, 16, 16], "texture": "#3" },
+        "south": { "uv": [0, 0, 16, 16], "texture": "#3" },
+        "west": { "uv": [0, 0, 16, 16], "texture": "#3" },
+        "up": { "uv": [0, 0, 16, 16], "texture": "#2" },
+        "down": { "uv": [0, 0, 16, 16], "texture": "#4" }
+      }
+    }
+  ]
+}

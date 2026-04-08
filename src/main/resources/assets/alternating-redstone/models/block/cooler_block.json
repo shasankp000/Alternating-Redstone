@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "alternating-redstone:block/oscillator_top_face_texture_slow",
+    "particle": "alternating-redstone:block/oscillator_top_face_texture_slow"
+  }
+}

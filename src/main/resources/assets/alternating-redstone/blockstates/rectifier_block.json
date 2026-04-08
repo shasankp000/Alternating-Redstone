@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "power=0": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=1": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=2": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=3": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=4": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=5": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=6": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=7": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=8": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=9": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=10": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=11": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=12": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=13": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=14": { "model": "alternating-redstone:block/rectifier_block" },
+    "power=15": { "model": "alternating-redstone:block/rectifier_block" }
+  }
+}

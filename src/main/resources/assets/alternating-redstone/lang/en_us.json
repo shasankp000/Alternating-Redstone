@@ -1,0 +1,16 @@
+{
+  "item.alternating-redstone.pwm": "PWM Modulator",
+  "item.alternating-redstone.h_bridge": "H-Bridge",
+  "item.alternating-redstone.signal_probe": "Signal Probe",
+  "item.alternating-redstone.pwm_block": "Legacy PWM Block",
+  "block.alternating-redstone.pwm_block": "PWM Block",
+  "block.alternating-redstone.inverter_block": "Inverter",
+  "block.alternating-redstone.oscillator_block": "Oscillator",
+  "block.alternating-redstone.rectifier_block": "Rectifier",
+  "block.alternating-redstone.ac_wire": "AC Wire",
+  "block.alternating-redstone.hybrid_dynamo_block": "Hybrid Dynamo",
+  "block.alternating-redstone.cooler_block": "Cooler",
+  "block.alternating-redstone.damaged_dynamo_block": "Damaged Dynamo",
+  "item.alternating-redstone.damaged_dynamo": "Damaged Dynamo",
+  "itemGroup.alternating-redstone.main": "Alternating Redstone"
+}

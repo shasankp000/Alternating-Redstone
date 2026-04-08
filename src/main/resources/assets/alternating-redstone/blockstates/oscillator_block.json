@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "visual_mode=off": { "model": "alternating-redstone:block/oscillator_block_off" },
+    "visual_mode=slow": { "model": "alternating-redstone:block/oscillator_block_slow" },
+    "visual_mode=base": { "model": "alternating-redstone:block/oscillator_block_base" },
+    "visual_mode=fast": { "model": "alternating-redstone:block/oscillator_block_fast" },
+    "visual_mode=turbo": { "model": "alternating-redstone:block/oscillator_block_turbo" }
+  }
+}

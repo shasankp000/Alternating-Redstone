@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IRI",
+    "OHO",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "O": {
+      "item": "alternating-redstone:oscillator_block"
+    },
+    "H": {
+      "item": "alternating-redstone:h_bridge"
+    }
+  },
+  "result": {
+    "id": "alternating-redstone:hybrid_dynamo_block",
+    "count": 1
+  }
+}
