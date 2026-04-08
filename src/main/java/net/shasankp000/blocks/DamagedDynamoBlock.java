@@ -1,6 +1,5 @@
 package net.shasankp000.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.Entity;
@@ -10,15 +9,8 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
 public class DamagedDynamoBlock extends Block {
-    public static final MapCodec<DamagedDynamoBlock> CODEC = createCodec(DamagedDynamoBlock::new);
-
     public DamagedDynamoBlock(Settings settings) {
         super(settings);
-    }
-
-    @Override
-    protected MapCodec<? extends Block> getCodec() {
-        return CODEC;
     }
 
     @Override

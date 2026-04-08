@@ -1,6 +1,5 @@
 package net.shasankp000.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockEntityProvider;
 import net.minecraft.block.BlockState;
@@ -10,6 +9,7 @@ import net.minecraft.block.entity.BlockEntityType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -17,15 +17,8 @@ import net.shasankp000.blockentity.HybridDynamoBlockEntity;
 import net.shasankp000.registry.ModBlockEntities;
 
 public class HybridDynamoBlock extends Block implements BlockEntityProvider {
-    public static final MapCodec<HybridDynamoBlock> CODEC = createCodec(HybridDynamoBlock::new);
-
     public HybridDynamoBlock(Settings settings) {
         super(settings);
-    }
-
-    @Override
-    protected MapCodec<? extends Block> getCodec() {
-        return CODEC;
     }
 
     @Override
@@ -54,8 +47,11 @@ public class HybridDynamoBlock extends Block implements BlockEntityProvider {
         return expectedType == givenType ? (BlockEntityTicker<A>) ticker : null;
     }
 
-    @Override
-    protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
+    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
+        return onUse(state, world, pos, player, Hand.MAIN_HAND, hit);
+    }
+
+    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
         if (world.isClient()) {
             return ActionResult.SUCCESS;
         }

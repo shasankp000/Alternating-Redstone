@@ -1,6 +1,5 @@
 package net.shasankp000.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockEntityProvider;
 import net.minecraft.block.BlockState;
@@ -17,17 +16,11 @@ import net.shasankp000.core.ACNode;
 import net.shasankp000.core.ACSignal;
 
 public class RectifierBlock extends Block implements BlockEntityProvider {
-    public static final MapCodec<RectifierBlock> CODEC = createCodec(RectifierBlock::new);
     public static final IntProperty POWER = Properties.POWER;
 
     public RectifierBlock(Settings settings) {
         super(settings);
         setDefaultState(getStateManager().getDefaultState().with(POWER, 0));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> getCodec() {
-        return CODEC;
     }
 
     @Override
@@ -41,7 +34,7 @@ public class RectifierBlock extends Block implements BlockEntityProvider {
     }
 
     @Override
-    protected void neighborUpdate(BlockState state, World world, BlockPos pos, Block sourceBlock, BlockPos sourcePos, boolean notify) {
+    public void neighborUpdate(BlockState state, World world, BlockPos pos, Block sourceBlock, BlockPos sourcePos, boolean notify) {
         super.neighborUpdate(state, world, pos, sourceBlock, sourcePos, notify);
         if (!world.isClient()) {
             updateRectifierOutput(world, pos, state);
@@ -152,17 +145,17 @@ public class RectifierBlock extends Block implements BlockEntityProvider {
     }
 
     @Override
-    protected boolean emitsRedstonePower(BlockState state) {
+    public boolean emitsRedstonePower(BlockState state) {
         return true;
     }
 
     @Override
-    protected int getWeakRedstonePower(BlockState state, net.minecraft.world.BlockView world, BlockPos pos, Direction direction) {
+    public int getWeakRedstonePower(BlockState state, net.minecraft.world.BlockView world, BlockPos pos, Direction direction) {
         return state.get(POWER);
     }
 
     @Override
-    protected int getStrongRedstonePower(BlockState state, net.minecraft.world.BlockView world, BlockPos pos, Direction direction) {
+    public int getStrongRedstonePower(BlockState state, net.minecraft.world.BlockView world, BlockPos pos, Direction direction) {
         return state.get(POWER);
     }
 }

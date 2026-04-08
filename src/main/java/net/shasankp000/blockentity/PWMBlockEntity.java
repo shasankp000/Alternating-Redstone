@@ -3,7 +3,6 @@ package net.shasankp000.blockentity;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.math.BlockPos;
 import net.shasankp000.registry.ModBlockEntities;
 import net.shasankp000.util.ACConstants;
@@ -33,15 +32,15 @@ public class PWMBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        super.writeNbt(nbt, registries);
+    protected void writeNbt(NbtCompound nbt) {
+        super.writeNbt(nbt);
         nbt.putInt(ACConstants.NBT_INPUT_POWER, inputPower);
         nbt.putDouble(ACConstants.NBT_DUTY_CYCLE, dutyCycle);
     }
 
     @Override
-    public void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        super.readNbt(nbt, registries);
+    public void readNbt(NbtCompound nbt) {
+        super.readNbt(nbt);
         inputPower = nbt.getInt(ACConstants.NBT_INPUT_POWER);
         dutyCycle = nbt.getDouble(ACConstants.NBT_DUTY_CYCLE);
     }

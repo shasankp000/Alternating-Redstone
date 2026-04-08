@@ -9,7 +9,6 @@ import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.particle.ParticleTypes;
-import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
@@ -287,7 +286,7 @@ public class HybridDynamoBlockEntity extends BlockEntity {
 
     private void triggerCriticalFailure(ServerWorld world, BlockPos pos, BlockState oldState) {
         world.spawnParticles(ParticleTypes.EXPLOSION_EMITTER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1, 0.1, 0.1, 0.1, 0.0);
-        world.playSound(null, pos, SoundEvents.ENTITY_GENERIC_EXPLODE.value(), SoundCategory.BLOCKS, 1.0f, 0.9f);
+        world.playSound(null, pos, SoundEvents.ENTITY_GENERIC_EXPLODE, SoundCategory.BLOCKS, 1.0f, 0.9f);
 
         Box damageBox = new Box(pos).expand(3.0);
         world.getEntitiesByClass(net.minecraft.entity.LivingEntity.class, damageBox, entity -> true)
@@ -371,8 +370,8 @@ public class HybridDynamoBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        super.writeNbt(nbt, registries);
+    protected void writeNbt(NbtCompound nbt) {
+        super.writeNbt(nbt);
         nbt.putString("mode", mode.name());
         nbt.putString("heatZone", heatZone.name());
         nbt.putDouble("heat", heat);
@@ -387,8 +386,8 @@ public class HybridDynamoBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        super.readNbt(nbt, registries);
+    public void readNbt(NbtCompound nbt) {
+        super.readNbt(nbt);
         if (nbt.contains("mode")) {
             mode = Mode.valueOf(nbt.getString("mode"));
         }

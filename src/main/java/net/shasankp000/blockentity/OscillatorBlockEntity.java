@@ -3,7 +3,6 @@ package net.shasankp000.blockentity;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.entity.BlockEntity;
 import net.minecraft.nbt.NbtCompound;
-import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.util.math.BlockPos;
 import net.shasankp000.registry.ModBlockEntities;
 import net.shasankp000.util.ACConstants;
@@ -135,8 +134,8 @@ public class OscillatorBlockEntity extends BlockEntity {
     }
 
     @Override
-    protected void writeNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        super.writeNbt(nbt, registries);
+    protected void writeNbt(NbtCompound nbt) {
+        super.writeNbt(nbt);
         nbt.putDouble(ACConstants.NBT_AMPLITUDE, amplitude);
         nbt.putDouble(ACConstants.NBT_FREQUENCY, frequency);
         nbt.putDouble(ACConstants.NBT_PHASE, phase);
@@ -145,8 +144,8 @@ public class OscillatorBlockEntity extends BlockEntity {
     }
 
     @Override
-    public void readNbt(NbtCompound nbt, RegistryWrapper.WrapperLookup registries) {
-        super.readNbt(nbt, registries);
+    public void readNbt(NbtCompound nbt) {
+        super.readNbt(nbt);
         amplitude = nbt.getDouble(ACConstants.NBT_AMPLITUDE);
         frequency = nbt.getDouble(ACConstants.NBT_FREQUENCY);
         phase = nbt.getDouble(ACConstants.NBT_PHASE);

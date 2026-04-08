@@ -1,6 +1,5 @@
 package net.shasankp000.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockEntityProvider;
 import net.minecraft.block.BlockState;
@@ -10,6 +9,7 @@ import net.minecraft.state.StateManager;
 import net.minecraft.state.property.EnumProperty;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.Formatting;
+import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -48,17 +48,11 @@ public class OscillatorBlock extends Block implements BlockEntityProvider {
         }
     }
 
-    public static final MapCodec<OscillatorBlock> CODEC = createCodec(OscillatorBlock::new);
     public static final EnumProperty<VisualMode> VISUAL_MODE = EnumProperty.of("visual_mode", VisualMode.class);
 
     public OscillatorBlock(Settings settings) {
         super(settings);
         setDefaultState(getStateManager().getDefaultState().with(VISUAL_MODE, VisualMode.OFF));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> getCodec() {
-        return CODEC;
     }
 
     @Override
@@ -72,7 +66,7 @@ public class OscillatorBlock extends Block implements BlockEntityProvider {
     }
 
     @Override
-    protected void neighborUpdate(BlockState state, World world, BlockPos pos, Block sourceBlock, BlockPos sourcePos, boolean notify) {
+    public void neighborUpdate(BlockState state, World world, BlockPos pos, Block sourceBlock, BlockPos sourcePos, boolean notify) {
         super.neighborUpdate(state, world, pos, sourceBlock, sourcePos, notify);
         if (world.isClient()) {
             return;
@@ -111,15 +105,18 @@ public class OscillatorBlock extends Block implements BlockEntityProvider {
     }
 
     @Override
-    protected void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
+    public void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.isOf(newState.getBlock()) && !world.isClient() && world instanceof net.minecraft.server.world.ServerWorld serverWorld) {
             ACNetworkManager.getInstance(serverWorld).removeNode(pos);
         }
         super.onStateReplaced(state, world, pos, newState, moved);
     }
 
-    @Override
-    protected ActionResult onUse(BlockState state, World world, BlockPos pos, net.minecraft.entity.player.PlayerEntity player, BlockHitResult hit) {
+    public ActionResult onUse(BlockState state, World world, BlockPos pos, net.minecraft.entity.player.PlayerEntity player, BlockHitResult hit) {
+        return onUse(state, world, pos, player, Hand.MAIN_HAND, hit);
+    }
+
+    public ActionResult onUse(BlockState state, World world, BlockPos pos, net.minecraft.entity.player.PlayerEntity player, Hand hand, BlockHitResult hit) {
         if (world.isClient()) {
             return ActionResult.SUCCESS;
         }

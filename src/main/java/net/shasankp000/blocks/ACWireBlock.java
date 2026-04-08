@@ -1,6 +1,5 @@
 package net.shasankp000.blocks;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.LivingEntity;
@@ -24,7 +23,6 @@ import net.shasankp000.blocks.InverterBlock;
 import net.shasankp000.blocks.OscillatorBlock;
 
 public class ACWireBlock extends Block {
-    public static final MapCodec<ACWireBlock> CODEC = createCodec(ACWireBlock::new);
     public static final IntProperty POWER = Properties.POWER;
     public static final BooleanProperty LIT = BooleanProperty.of("lit");
     public static final BooleanProperty NORTH = BooleanProperty.of("north");
@@ -57,11 +55,6 @@ public class ACWireBlock extends Block {
             .with(DOWN, false)
             .with(STACK_ISOLATED, false)
             .with(VERTICAL, false));
-    }
-
-    @Override
-    protected MapCodec<? extends Block> getCodec() {
-        return CODEC;
     }
 
     @Override
@@ -138,7 +131,7 @@ public class ACWireBlock extends Block {
     }
 
     @Override
-    protected void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
+    public void onStateReplaced(BlockState state, World world, BlockPos pos, BlockState newState, boolean moved) {
         if (!state.isOf(newState.getBlock()) && !world.isClient() && world instanceof ServerWorld serverWorld) {
             ACNetworkManager manager = ACNetworkManager.getInstance(serverWorld);
             manager.removeNode(pos);
